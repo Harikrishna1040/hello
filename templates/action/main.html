@@ -1,0 +1,131 @@
+{% extends 'base.html'%}
+{% block style %}
+<style>
+    *{
+        margin: 0px;
+        padding:0px;
+    }
+    body{
+        text-align: center;
+        /* overflow:hidden; */
+        /* height:70%; */
+    }
+
+
+    table{
+        margin-top:5% ;
+        margin-left:25%;
+        margin-bottom: 2%;
+        text-align: center;
+        border: 1px solid gray;
+        padding:3%;
+        border-radius:5px;
+        background-color:rgb(156, 154, 154);
+        
+        }
+    
+    td,th{
+        padding:5px;
+        width:120px;
+        border: none;
+    }
+    td:hover{
+        border:1px solid gray;
+        border-radius: 5px;
+        font-weight:bolder;
+        background-color:gainsboro;
+        box-sizing:border-box;
+        cursor:pointer;
+    }
+    input[type=submit]{
+        padding:5px;
+        width:120px;
+        border-radius:5px;
+    }
+    .add{
+        width:95%;
+    }
+    input[type=submit]:hover{
+        background-color:rgb(69, 241, 69);
+        color:white;
+        font-weight:bold;
+        cursor: pointer;
+        border-radius:5px;
+        box-shadow:2px 2px 10px black;
+        padding:3px;
+        box-sizing: border-box;
+    }
+
+    .goto{
+        width:300px;
+        height:30px;
+        font-size: large;
+        padding:5px;
+        margin-bottom: 20%;
+        border-radius:5px;
+        
+    }
+    .goto:hover{
+        cursor: pointer;
+        background-color:blue;
+        color:white;
+        font-weight:bolder;
+        border-radius:5px;
+        box-shadow:2px 2px 10px rgb(161, 161, 161);  
+        font-size: larger;
+    }
+    a{
+        color:black;
+        text-decoration: none;
+        padding:2%;
+    }
+    a:hover{
+        color:white;
+         
+    }
+
+</style>
+{% endblock%}
+
+{% block main %}
+<!-- <form action="" method="post">
+    {% csrf_token %}
+<table border="1" cellspacing="0px">
+    <tr><th>Sl.no</th><th>Title of the book</th><th>Author</th><th>Published year</th><th>Action</th></tr>
+    {% for rec in data %}
+    <tr><td>{{rec.lno}}</td>
+        <td>{{rec.title}}</td>
+        <td>{{rec.author}}</td>
+        <td>{{rec.year}}</td>
+        <td>
+            <input type="hidden" name="lno" value="{{ rec.lno }}">
+            <input type="submit" value="Add to collection"></td>
+    </tr> -->
+    <!-- {%endfor%} -->
+<!-- </table> -->
+
+<!-- </form> -->
+ <table border="1" cellspacing="0px" style="border-radius:10px;">
+    <tr>
+        <th>Sl.no</th><th>Title of the book</th><th>Author</th><th>Published year</th><th>Action</th></tr>
+    {% for rec in data %}
+    <tr>
+        <form method="post" action="">
+            {% csrf_token %}
+            <td>{{ rec.lno }}</td>
+            <td>{{ rec.title }}</td>
+            <td>{{ rec.author }}</td>
+            <td>{{ rec.year }}</td>
+            <td>
+                <input type="hidden" name="lno" value="{{ rec.lno }}">
+                <input type="submit" value="Add to collection">
+            </td>
+        </form>
+    </tr>
+    {% endfor %}
+</table>
+
+    <button class="goto">
+         <a href="{% url 'collectionurl' %}">Go to collection</a>
+    </button>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block style %}
+<style>
+    p{
+        font-size: larger;
+        border:1px solid black;
+        border-radius:3px;
+        padding:3%;
+        margin-top:5%;
+        margin-left:35%;
+        background-color:rgb(173, 171, 171);
+        display: inline-block;
+    }
+    input[type=submit]{
+        width:200px;
+        height:40px;
+        margin-left: 45%;
+        margin-top: 2%;
+        font-size: large;
+        border-radius: 5px;
+    }
+    input[type=submit]:hover{
+        cursor: pointer;
+        background-color:red;
+        color:white;
+        font-weight:bolder;
+        font-size: larger;
+        border-radius: 5px;
+    }
+
+</style>
+{% endblock %}
+{% block main %}
+<form action="" method="POST">
+    {% csrf_token %}
+<p>DO really wanted to delete "<strong>{{num.title}}</strong>" 📕</p><br><br>
+<input type="submit" value="Yeah..!">
+</form>
+{% endblock%}

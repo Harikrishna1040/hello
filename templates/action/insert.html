@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block style %}
+
+<style>
+    body{
+        text-align: center;
+        
+    }
+    form{
+        text-align: center;
+        margin:10% 30%;
+        border:1px solid orange;
+        width:500px;
+        padding:10px;
+        border-radius:5px;
+        background-color:rgb(228, 226, 226);
+    }
+    form:hover{
+        box-shadow: 2px 2px 20px black;
+    }
+    label{
+    font-size:20px;
+    }
+    input[type=text],input[type=number]{
+        font-size:15px;
+        text-align: center;
+        border-radius: 5px;
+        height:30px;
+    }
+    .submit{
+        font-size:15px;
+        padding:5px;
+    }
+
+    .submit:hover{
+        cursor: pointer;
+        background-color:rgb(39, 231, 39);
+        color:white;
+        font-size:18px;
+        font-weight:bolder;
+        border-radius:5px;
+        box-shadow:2px 2px 20px black;
+    }
+</style>
+
+{% endblock %}
+
+{% block main%}
+<form action=""  method="post">
+    {% csrf_token %}
+<label for="">
+    Serial number 🔢&nbsp;&nbsp;<input type="number" placeholder="Enter the serial number" name="sno">
+</label><br><br>
+<label for="">
+    Title of the book 📔&nbsp;&nbsp;<input type="text" placeholder="Enter the title of the book" name="booktitle">
+</label>
+<label for=""><br><br>
+    Author Name🖋&nbsp;&nbsp;<input type="text" placeholder="Enter the author of the book" name="author">
+</label>
+<label for=""><br><br>
+    Year of Published 📅&nbsp;&nbsp;<input type="number" placeholder="Enter published year" name=year>
+</label> <br><br>
+<button class="submit">
+    Add to Library
+</button>
+</form>
+{% endblock%}

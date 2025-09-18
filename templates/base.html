@@ -1,0 +1,114 @@
+<doctype html>
+    <html>
+        <head>
+            {% block style %}
+            <style>
+                body{
+                    text-align: center;
+                    margin:0px;
+                    padding: 0px;
+                    
+                }
+                
+                form{
+                    border:1px solid black;
+                    text-align: center;
+                    margin:10% 35% ;
+                    padding: 15px;
+                    background-color:gainsboro;
+                    border-radius:5px;
+                }
+                label{
+                    font-size: larger;
+                }
+                input[type=text],[type=password]{
+                    text-align: center;
+                    height:40px;
+                    border-radius:5px;
+                    width:50%;
+                }
+                input[type=submit]{
+                    height:30px;
+                    width:40%;
+                    font-weight:bolder;
+                    background-color:rgb(60, 60, 238);
+                    color:white;
+                    border-radius:5px;
+                }
+                input[type=submit]:hover{
+                    cursor: pointer;
+                    box-shadow:2px 2px 20px black;
+                    font-size:large ;
+                }
+                
+                    
+                
+                img{
+                    height:50px;
+                    width:50px;
+                } */
+            </style>
+            {% endblock%}
+            <style>
+                *{
+                    margin:0px;
+                    padding:0px;    
+                }
+                
+                h1{
+                    background-color:rgb(245, 176, 47) ;
+                    
+                    color:white;
+                    font-style: italic;
+                    text-align: center;
+                    
+                    
+                    /* position: fixed; */
+                }
+                h3{
+                    padding-bottom:15px;
+                }
+                img{
+                    height:50px;
+                    width:50px;
+                }
+                .heading{
+                    position:fixed;
+                    width:100%;
+                    
+                    top:0px;
+                } 
+                body{
+                    background-image:url(https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGlicmFyeXxlbnwwfHwwfHx8MA%3D%3D);
+                }
+            </style>
+        </head>
+        <body>
+            <div class="heading">
+            <h1> <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                Library managemant system 
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png"  alt="">
+                <img src="https://cdn-icons-png.flaticon.com/128/5833/5833290.png" alt=""></h1>
+                
+            </div>
+            {% block main %}
+            <form action="" method="post">
+                {% csrf_token %}
+                <h3>Login &nbsp;<img src="https://cdn-icons-png.flaticon.com/128/1164/1164651.png" alt=""></h3>
+                <label for="">
+                    User id  <input type="text" placeholder="Enter your login id">
+                </label><br><br>
+                <label for="">
+                    Password <input type="password" placeholder="Enter password">
+                </label> <br><br>
+                <input type="submit" value="Login">
+                <!-- <input type="submit" value="Register"> -->
+            </form>
+            {% endblock%}
+        </body>
+    </html>
